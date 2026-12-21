@@ -89,7 +89,8 @@ just prepared statements in `src/server/queries.ts` and the route files.
 
 ## Tests
 
-Run `pnpm install --frozen-lockfile` after checkout or dependency changes.
+Run `pnpm install --frozen-lockfile` on checkout with a matching lockfile.
+After editing dependency ranges, run `pnpm install` and commit the updated lockfile.
 Use `pnpm test` while iterating on an isolated API change. Run `pnpm ci:local`
 for shared or uncertain changes and before pushing. It checks types, tests
 and builds. Inspect any regenerated OpenAPI changes before committing.
