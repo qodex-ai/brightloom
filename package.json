@@ -18,6 +18,7 @@
     "openapi": "tsx src/scripts/write-openapi.ts",
     "start": "node dist/server/index.js",
     "seed": "tsx src/scripts/seed.ts",
+    "ci:local": "pnpm typecheck && pnpm test && pnpm build",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "test": "node --import tsx --test test/*.test.ts"
   },

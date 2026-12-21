@@ -89,6 +89,13 @@ just prepared statements in `src/server/queries.ts` and the route files.
 
 ## Tests
 
+Run `pnpm install --frozen-lockfile` after checkout or dependency changes.
+Use `pnpm test` while iterating on an isolated API change. Run `pnpm ci:local`
+for shared or uncertain changes and before pushing. It checks types, tests
+and builds. Inspect any regenerated OpenAPI changes before committing.
+GitHub runs the full workflow including the server smoke check on PRs,
+main, tags and manual dispatch. Feature pushes alone rely on local checks.
+
 ```
 pnpm typecheck
 pnpm test

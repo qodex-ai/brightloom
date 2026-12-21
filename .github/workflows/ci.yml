@@ -2,7 +2,15 @@ name: CI
 
 on:
   push:
+    branches: [main]
+    tags: ["**"]
+  workflow_dispatch:
   pull_request:
+
+# Only a newer run for the same PR supersedes an in-flight check.
+concurrency:
+  group: brightloom-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -21,20 +29,14 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Build
-        run: pnpm build
-
-      - name: Test
-        run: pnpm test
+      - name: Check types, test and build
+        run: pnpm ci:local
 
       - name: Smoke test
         run: |
           pnpm seed
           pnpm start &
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             if curl -sf http://localhost:4100/api/v1/health > /dev/null; then break; fi
             sleep 1
           done
@@ -44,4 +46,4 @@ jobs:
             -H 'Content-Type: application/json' \
             -d '{"email":"priya@brightloom.test","password":"demo-pass-2026"}' > /dev/null
           curl -sf -b cookies.txt http://localhost:4100/api/v1/me > /dev/null
-          curl -sf http://localhost:4100/ | grep -q '<div id="root">'
+          curl -sf http://localhost:4100/ | grep '<div id="root">' > /dev/null
